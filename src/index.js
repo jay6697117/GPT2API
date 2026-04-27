@@ -203,6 +203,50 @@ app.post('/v1/chat/completions', authenticateApiKey, async (req, res) => {
   }
 });
 
+// OpenAI 兼容的图片生成接口
+app.post('/v1/images/generations', authenticateApiKey, async (req, res) => {
+  let tokenId = null;
+  let success = false;
+  let statusCode = 500;
+  let errorMessage = null;
+  const model = req.body.model || 'gpt-5.5';
+  const apiKeyId = req.apiKey?.id || null;
+
+  try {
+    const { manager, tokenId: tid } = getAvailableTokenManager();
+    tokenId = tid;
+    const proxyHandler = new ProxyHandler(manager);
+    const result = await proxyHandler.generateImage(req.body);
+
+    success = true;
+    statusCode = 200;
+    res.json(result);
+  } catch (error) {
+    console.error('图片生成失败:', error);
+    statusCode = error.statusCode || 500;
+    errorMessage = error.message;
+    res.status(statusCode).json({
+      error: {
+        message: error.message,
+        type: error.name || 'image_generation_error'
+      }
+    });
+  } finally {
+    if (tokenId) {
+      Token.updateUsage(tokenId, success);
+    }
+
+    ApiLog.create({
+      api_key_id: apiKeyId,
+      token_id: tokenId,
+      model: model,
+      endpoint: '/v1/images/generations',
+      status_code: statusCode,
+      error_message: errorMessage
+    });
+  }
+});
+
 // 模型列表接口（公开）
 app.get('/v1/models', (req, res) => {
   res.json({
