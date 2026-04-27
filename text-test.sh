@@ -4,7 +4,7 @@ set -euo pipefail
 API_URL="${API_URL:-http://localhost:3000/v1/chat/completions}"
 API_KEY="${API_KEY:-sk-QhZM0XlAY9lXfCgyBh7qNevjP2av6ACM}"
 MODEL="${MODEL:-gpt-5.5}"
-PROMPT="${1:-写一个两千字作文!}"
+PROMPT="${1:-写一个二万字作文 题目叫我的省长父亲!}"
 
 payload=$(python3 -c 'import json, sys; print(json.dumps({"model": sys.argv[1], "messages": [{"role": "user", "content": sys.argv[2]}], "stream": True}, ensure_ascii=False))' "$MODEL" "$PROMPT")
 
