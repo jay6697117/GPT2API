@@ -45,7 +45,8 @@ first = images[0]
 b64 = first.get("b64_json") if isinstance(first, dict) else None
 if not b64:
     url = first.get("url") if isinstance(first, dict) else None
-    sys.stderr.write(f"响应中没有 b64_json 图片数据。url={url or ''}\n")
+    url = url or ""
+    sys.stderr.write(f"响应中没有 b64_json 图片数据。url={url}\n")
     sys.exit(1)
 
 out.parent.mkdir(parents=True, exist_ok=True)
