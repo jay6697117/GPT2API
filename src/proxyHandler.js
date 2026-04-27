@@ -426,7 +426,6 @@ class ProxyHandler {
         message = parsedError.message;
       }
     } catch (e) {
-      // 保留原始错误文本
     }
 
     return createHttpError(message, statusCode);

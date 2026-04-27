@@ -203,7 +203,6 @@ app.post('/v1/chat/completions', authenticateApiKey, async (req, res) => {
   }
 });
 
-// OpenAI 兼容的图片生成接口
 app.post('/v1/images/generations', authenticateApiKey, async (req, res) => {
   let tokenId = null;
   let success = false;
